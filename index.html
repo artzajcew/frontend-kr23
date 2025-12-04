@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио</title>
+    <link rel="stylesheet" href="styles\styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Чистый CSS Grid для проектов */
+        .projects-grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .project-card-grid {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .project-card-grid:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tag {
+            background: #0d6efd;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .projects-grid-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка "Пропустить к контенту" для скринридеров -->
+    <a href="#main-content" class="skip-to-main">
+        Перейти к основному содержанию
+    </a>
+
+    <script src="scripts/main.js"></script>
+
+    <header class="py-5" role="banner">
+        <div class="container text-center">
+            <h1 class="text-white mb-2">
+                Зайцев Артем
+                <span class="visually-hidden">, веб-разработчик и студент</span>
+            </h1>
+            <p class="text-light opacity-75 lead">Веб-разработчик & Студент</p>
+            <div class="mt-3" role="list" aria-label="Изучаемые технологии">
+                <span class="badge bg-primary me-2" role="listitem">HTML/CSS</span>
+                <span class="badge bg-primary me-2" role="listitem">JavaScript</span>
+                <span class="badge bg-primary" role="listitem">с#</span>
+            </div>
+        </div>
+    </header>
+    
+
+    <nav class="navbar bg-primary mobile-nav" data-bs-theme="dark" aria-label="Основная навигация" role="navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-current="page">Главная</a>
+            <a class="navbar-brand" href="pages/projects.html">Проекты</a>
+            <a class="navbar-brand" href="pages/diary.html">Дневник</a>
+            <a class="navbar-brand" href="pages/contacts.html">Контакты</a>
+        </div>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+        <section class="py-5" aria-labelledby="about-heading">
+            <div class="container">
+                <h2 id="about-heading" class="visually-hidden">Обо мне</h2>
+                <div class="row align-items-center">
+                    <!-- Фото слева -->
+                    <div class="col-md-4 text-center mb-4 mb-md-0">
+                        <img src="images\me.jpg" alt="Портрет Артема Зайцева, веб-разработчика" class="rounded-responsive shadow-lg" width="250" height="250">
+                    </div>
+                    
+                    <!-- Текст и кнопка справа -->
+                    <div class="col-md-8">
+                        <h3 class="text-white mb-3">Привет! Я Артем</h3>
+                        <p class="text-light lead mb-4">
+                            Студент 2 курса по фуллстек-разработке. Увлекаюсь созданием современных 
+                            веб-приложений, изучаю React и Node.js. В постоянном поиске интересных 
+                            проектов и возможностей для роста.
+                        </p>
+                        <a href="assets/resume.pdf" class="btn btn-primary btn-lg" download aria-label="Скачать резюме Артема Зайцева в формате PDF">
+                            <i class="bi bi-download me-2" aria-hidden="true"></i>Скачать резюме
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5" aria-labelledby="skills-heading">
+            <div class="container">
+                <div class="card bg-dark text-white border-0 shadow-lg">
+                    <div class="card-body p-5">
+                        <h2 id="skills-heading" class="text-center mb-5">Мои навыки</h2>
+                        
+                        <div class="skill-item mb-4" role="region" aria-label="Навык HTML">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="html-label">HTML</span>
+                                <span id="html-value">85%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-labelledby="html-label" aria-describedby="html-value">
+                                <div class="progress-bar bg-primary" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item mb-4" role="region" aria-label="Навык JavaScript">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="js-label">JavaScript</span>
+                                <span id="js-value">75%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-labelledby="js-label" aria-describedby="js-value">
+                                <div class="progress-bar bg-primary" style="width: 75%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item mb-4" role="region" aria-label="Навык CSS">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="css-label">CSS</span>
+                                <span id="css-value">60%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-labelledby="css-label" aria-describedby="css-value">
+                                <div class="progress-bar bg-primary" style="width: 60%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item mb-4" role="region" aria-label="Навык Git">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="git-label">Git</span>
+                                <span id="git-value">70%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-labelledby="git-label" aria-describedby="git-value">
+                                <div class="progress-bar bg-primary" style="width: 70%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item mb-4" role="region" aria-label="Навык Bootstrap">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="bootstrap-label">Bootstrap</span>
+                                <span id="bootstrap-value">50%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-labelledby="bootstrap-label" aria-describedby="bootstrap-value">
+                                <div class="progress-bar bg-primary" style="width: 50%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item" role="region" aria-label="Навык C#">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="csharp-label">C#</span>
+                                <span id="csharp-value">65%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-labelledby="csharp-label" aria-describedby="csharp-value">
+                                <div class="progress-bar bg-primary" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5" aria-labelledby="projects-heading">
+            <div class="container">
+                <h2 id="projects-heading" class="text-center text-white mb-5">Мои проекты</h2>
+                
+                <!-- ЧИСТЫЙ CSS GRID вместо Bootstrap -->
+                <div class="projects-grid-container">
+                    <!-- Карточка 1 -->
+                    <div class="project-card-grid" role="article" aria-labelledby="project1-title">
+                        <img src="images\lending.png" class="project-image" alt="Скриншот сайта-портфолио с адаптивным дизайном">
+                        <div>
+                            <h3 id="project1-title" class="text-white h5 mb-2">Сайт-портфолио</h3>
+                            <p class="text-light opacity-75 mb-3">Адаптивный сайт для представления себя с использованием HTML, CSS и Bootstrap.</p>
+                            <div class="project-tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JS</span>
+                                <span class="tag">Bootstrap</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-light btn-sm mt-auto" aria-label="Посмотреть сайт-портфолио">Посмотреть</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Карточка 2 -->
+                    <div class="project-card-grid" role="article" aria-labelledby="project2-title">
+                        <img src="images\sayt2.png" class="project-image" alt="Скриншот сайта с мерчем">
+                        <div>
+                            <h3 id="project2-title" class="text-white h5 mb-2">Сайт с мерчем</h3>
+                            <p class="text-light opacity-75 mb-3">Сайт для представления компании DeadByDaylightClothes.</p>
+                            <div class="project-tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JS</span>
+                            </div>
+                            <a href="https://artzajcew.github.io/my-awesome-project/" class="btn btn-outline-light btn-sm mt-auto" aria-label="Посмотреть сайт с мерчем (откроется в новом окне)" target="_blank" rel="noopener noreferrer">Посмотреть</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Карточка 3 -->
+                    <div class="project-card-grid" role="article" aria-labelledby="project3-title">
+                        <img src="images\calc.png" class="project-image" alt="Скриншот калькулятора на C# с интерфейсом Windows Forms">
+                        <div>
+                            <h3 id="project3-title" class="text-white h5 mb-2">Калькулятор на C#</h3>
+                            <p class="text-light opacity-75 mb-3">Десктопное приложение калькулятора с графическим интерфейсом.</p>
+                            <div class="project-tags">
+                                <span class="tag">C#</span>
+                                <span class="tag">Windows Forms</span>
+                                <span class="tag">.NET</span>
+                            </div>
+                            <a href="https://github.com/artzajcew/Calculator-project" class="btn btn-outline-light btn-sm mt-auto" aria-label="Посмотреть код калькулятора на GitHub (откроется в новом окне)" target="_blank" rel="noopener noreferrer">Посмотреть</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Кнопка "Все проекты" -->
+                <div class="text-center mt-5">
+                    <a href="pages/projects.html" class="btn btn-primary btn-lg px-4" aria-label="Перейти ко всем проектам">
+                        <i class="bi bi-arrow-right me-2" aria-hidden="true"></i>Все проекты
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="bg-dark text-light py-3" role="contentinfo" aria-label="Подвал сайта">
+        <div class="container">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Зайцев Артем</p>
+                <p class="visually-hidden">Конец страницы. Нажмите Tab для возврата к навигации.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

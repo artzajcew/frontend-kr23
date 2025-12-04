@@ -1,0 +1,226 @@
+/* ==================== */
+/* СТИЛИ ДЛЯ СКРИНРИДЕРОВ */
+/* ==================== */
+
+/* 1. Класс для скрытого текста (только для скринридеров) */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* 2. Класс для скрытого текста, который появляется при фокусе */
+.skip-to-main {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #0d6efd;
+    color: white;
+    padding: 8px;
+    z-index: 10000;
+    text-decoration: none;
+}
+
+.skip-to-main:focus {
+    top: 0;
+}
+
+/* 3. Улучшенные стили для фокуса (видимые для всех) */
+*:focus {
+    outline: 3px solid #0d6efd !important;
+    outline-offset: 2px !important;
+}
+
+/* Для Bootstrap кнопок */
+.btn:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.5) !important;
+}
+
+/* 4. Контрастность для состояний */
+.nav-link:focus,
+.form-control:focus {
+    background-color: rgba(13, 110, 253, 0.1) !important;
+}
+
+body {
+    background: linear-gradient(to bottom, #131314, #0c2135);
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.progress {
+    background-color: #3a3a3a;
+    height: 8px;
+}
+
+.progress-bar {
+    background-color: #0d6efd;
+    transition: width 1s ease-in-out;
+}
+
+/* Адаптивные изображения */
+.responsive-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Для круглых изображений */
+.rounded-responsive {
+    max-width: 100%;
+    height: auto;
+    width: 250px; /* базовый размер */
+}
+
+@media (max-width: 768px) {
+    .rounded-responsive {
+        width: 200px;
+    }
+}
+
+@media (max-width: 576px) {
+    .rounded-responsive {
+        width: 150px;
+    }
+}
+
+/* Кастомные медиа-запросы для адаптивности без Bootstrap */
+@media (max-width: 1200px) {
+    .custom-container {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 992px) {
+    .skill-item {
+        margin-bottom: 1.5rem;
+    }
+    
+    .project-card {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Адаптивная типографика */
+    .responsive-heading {
+        font-size: 1.8rem;
+    }
+    
+    .responsive-subheading {
+        font-size: 1.2rem;
+    }
+    
+    /* Адаптивные отступы */
+    .responsive-section {
+        padding: 3rem 0;
+    }
+    
+    /* Навигация для мобильных */
+    .mobile-nav {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .mobile-nav .navbar-brand {
+        margin: 0.5rem 0;
+        display: block;
+    }
+}
+
+@media (max-width: 576px) {
+    .responsive-heading {
+        font-size: 1.5rem;
+    }
+    
+    .responsive-subheading {
+        font-size: 1rem;
+    }
+    
+    .btn-responsive {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Грид-система на флексах */
+    .flex-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .flex-item {
+        flex: 1;
+        min-width: 100%;
+    }
+}
+
+/* Плавные переходы */
+.project-item {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Анимация для фильтрации */
+.projects-container {
+    transition: all 0.3s ease;
+}
+
+/* Кастомная грид-система */
+.custom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+/* Flexbox для адаптивных контейнеров */
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.flex-item {
+    flex: 1 1 300px;
+    max-width: 400px;
+}
+
+/* Грид по умолчанию (для больших экранов) */
+.custom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Планшеты (≤ 992px) */
+@media (max-width: 992px) {
+    .custom-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+/* Планшеты маленькие (≤ 768px) */
+@media (max-width: 768px) {
+    .custom-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+}
+
+/* Мобильные (≤ 576px) */
+@media (max-width: 576px) {
+    .custom-grid {
+        grid-template-columns: 1fr; /* Одна колонка */
+        gap: 0.5rem;
+    }
+}
